@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2a1e">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Joyeux anniversaire ❤</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-box" id="mugbox" title="Chocolat chaud">
+      <span class="mug">☕</span>
+      <div class="bar"><div id="mugfill"></div></div>
+      <span id="mugtxt">0/0</span>
+    </div>
+    <div class="hud-box small" id="chipbox"><span>🍟</span> <b id="chiptxt">0/0</b></div>
+    <div class="hud-box small" id="chapterbox"></div>
+  </div>
+  <div id="banner" class="hidden"><div class="banner-box"><small id="banner-num"></small><b id="banner-title"></b><span id="banner-date"></span></div></div>
+  <div id="toast" class="hidden"></div>
+  <button id="mute" class="hud-btn hidden" aria-label="Son">♪</button>
+
+  <button id="blow" class="btn hidden">🌬️ Souffler les bougies</button>
+
+  <!-- Boutons tactiles -->
+  <div id="pad" class="hidden">
+    <button data-dir="up" aria-label="Haut">▲</button>
+    <button data-dir="left" aria-label="Gauche">◀</button>
+    <button data-dir="down" aria-label="Bas">▼</button>
+    <button data-dir="right" aria-label="Droite">▶</button>
+  </div>
+
+  <!-- Mot de passe -->
+  <div id="gate" class="screen">
+    <div class="card gate-card">
+      <div class="title-hearts">♥</div>
+      <h1>Entre dans le jardin</h1>
+      <p id="gate-hint"></p>
+      <input id="gate-input" inputmode="numeric" autocomplete="off" placeholder="jj/mm/aaaa" maxlength="10">
+      <p id="gate-err" class="err"></p>
+      <button id="gate-btn" class="btn">Entrer</button>
+    </div>
+  </div>
+
+  <!-- Écran titre -->
+  <div id="title" class="screen hidden">
+    <div class="card title-card">
+      <div class="title-hearts">♥ ♥ ♥</div>
+      <h1 id="title-text"></h1>
+      <p id="title-sub"></p>
+      <button id="start" class="btn">▶ Commencer la balade</button>
+      <p class="tiny">Flèches du clavier ou ZQSD pour marcher<br>sur téléphone : boutons en bas de l'écran<br>🔊 mets le son pour la musique</p>
+    </div>
+  </div>
+
+  <!-- Boîte de dialogue texte (Stardew) -->
+  <div id="msg" class="hidden">
+    <div class="msg-box">
+      <div id="msg-who"></div>
+      <p id="msg-text"></p>
+      <div id="msg-next">▼</div>
+    </div>
+  </div>
+
+  <!-- Visionneuse d'un souvenir (plusieurs photos) -->
+  <div id="stop" class="hidden">
+    <div class="stop-box">
+      <div class="stop-head">
+        <div><small id="stop-ch"></small><h2 id="stop-title"></h2></div>
+        <span id="stop-count"></span>
+      </div>
+      <p id="stop-text"></p>
+      <div id="stop-card"></div>
+      <div class="stop-photo">
+        <button class="nav prev" id="stop-prev" aria-label="Précédente">◀</button>
+        <div class="frame"><img id="stop-img" alt=""></div>
+        <button class="nav next" id="stop-next" aria-label="Suivante">▶</button>
+      </div>
+      <div class="stop-cap"><b id="stop-cap"></b><span id="stop-sub"></span></div>
+      <div class="stop-foot"><div id="stop-dots"></div><button id="stop-go" class="btn">Continuer ▶</button></div>
+    </div>
+  </div>
+
+  <!-- Message final -->
+  <div id="finale" class="screen hidden">
+    <div class="card finale-card">
+      <div class="title-hearts">♥ ♥ ♥</div>
+      <h1 id="fin-title"></h1>
+      <p id="fin-text"></p>
+      <p id="fin-sign"></p>
+      <p id="fin-promise"></p>
+      <button id="song" class="btn alt song"></button>
+      <p id="fin-chips" class="tiny"></p>
+      <div class="btn-row">
+        <button id="open-album" class="btn">📖 Ouvrir notre album</button>
+        <button id="replay" class="btn alt">Rejouer la balade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Album / Collections -->
+  <div id="album" class="screen hidden">
+    <div class="album-box">
+      <div class="album-head">
+        <h1>Notre album</h1>
+        <span id="album-count"></span>
+        <button id="album-close" class="hud-btn inline" aria-label="Fermer">✕</button>
+      </div>
+      <div id="album-tabs"></div>
+      <div id="album-grid"></div>
+    </div>
+  </div>
+  <div id="lightbox" class="hidden">
+    <button class="nav prev" id="lb-prev">◀</button>
+    <div class="lb-main"><img id="lb-img" alt=""><div class="lb-cap"><b id="lb-cap"></b><span id="lb-sub"></span></div></div>
+    <button class="nav next" id="lb-next">▶</button>
+    <button id="lb-close" class="hud-btn inline" aria-label="Fermer">✕</button>
+  </div>
+
+  <div id="rotate">📱 Tourne ton téléphone en mode paysage pour jouer</div>
+
+  <script src="config.js"></script>
+  <script src="story.js"></script>
+  <script src="sprites.js"></script>
+  <script src="landmarks.js" onerror="void 0"></script>
+  <script src="landmarks2.js" onerror="void 0"></script>
+  <script src="game.js"></script>
+</body>
+</html>
